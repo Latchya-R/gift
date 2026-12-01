@@ -1,0 +1,315 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Secret Surprise 💗</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: Georgia, serif;
+  text-align: center;
+  color: white;
+  background: linear-gradient(135deg, #261634, #57345f, #21132e);
+}
+
+.card {
+  width: 100%;
+  max-width: 520px;
+  padding: 30px 22px;
+  border-radius: 28px;
+  background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.2);
+  box-shadow: 0 20px 60px #0005;
+}
+
+h1 {
+  color: #ffd6f0;
+}
+
+p {
+  color: #f3dff0;
+  line-height: 1.7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+input {
+  width: 180px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid #eeb6df;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 5px;
+}
+
+button {
+  border: none;
+  border-radius: 14px;
+  padding: 14px 20px;
+  margin: 10px;
+  background: #f5b9df;
+  color: #47233f;
+  font-weight: bold;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.gifts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 25px 0;
+}
+
+.gift {
+  background: #fff1fa;
+  color: #843d71;
+  border-radius: 18px;
+  padding: 15px 5px;
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.gift .emoji {
+  font-size: 42px;
+}
+
+.gift.opened {
+  background: #ffe2a8;
+  color: #7b4b24;
+}
+
+.note {
+  background: #fff5e9;
+  color: #74472f;
+  border-radius: 18px;
+  padding: 22px;
+  text-align: left;
+  line-height: 1.8;
+  margin-top: 20px;
+  white-space: pre-wrap;
+}
+
+.note h2 {
+  text-align: center;
+  color: #b15b7c;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<!-- PIN PAGE -->
+<section id="pinPage">
+
+  <div style="font-size:60px;">🔐</div>
+
+  <h1>A Secret Surprise</h1>
+
+  <p>
+    You found my little secret!
+    Enter the secret PIN to unlock your gifts 💗
+  </p>
+
+  <input
+    type="password"
+    id="pin"
+    inputmode="numeric"
+    placeholder="••••"
+    maxlength="6"
+  >
+
+  <br>
+
+  <button onclick="unlock()">
+    Unlock My Gifts 🎁
+  </button>
+
+  <p id="pinMessage"></p>
+
+</section>
+
+<!-- GIFT PAGE -->
+<section id="giftPage" class="hidden">
+
+  <h1>Your Little Gifts 🎁</h1>
+
+  <p>Tap each box to open your surprise!</p>
+
+  <div class="gifts">
+
+    <div class="gift" onclick="openGift(0)">
+      <span class="emoji">🎁</span>
+      <b>Gift 1</b>
+    </div>
+
+    <div class="gift" onclick="openGift(1)">
+      <span class="emoji">🎁</span>
+      <b>Gift 2</b>
+    </div>
+
+    <div class="gift" onclick="openGift(2)">
+      <span class="emoji">🎁</span>
+      <b>Gift 3</b>
+    </div>
+
+  </div>
+
+  <p id="giftMessage">
+    Three little surprises are waiting for you 💕
+  </p>
+
+  <!-- LETTER -->
+  <div id="letter" class="note hidden">
+
+    <h2>💌 A Letter From My Heart</h2>
+
+    <div id="letterText"></div>
+
+  </div>
+
+</section>
+
+</div>
+
+<script>
+
+// ==================================
+// CUSTOMIZE YOUR WEBSITE HERE
+// ==================================
+
+// Your secret PIN
+const SECRET_PIN = "2403";
+
+// Your 3 gift messages
+const gifts = [
+
+  "💙 A little remainder that some people become special in such a short time.. and u r best of them..",
+
+  "💙 Some connections don't need years to feel special.."
+
+];
+
+// YOUR OWN HEARTFELT LETTER
+// Replace the sample text with your own words
+
+const letter = `Hyy youu! 💌
+
+It's not a big thing ,
+
+You know what? I'm really glad I met you. You're one of those unexpected little joys that make life more fun.
+
+So here's a tiny msg , a little happiness, and a reminder that you're pretty special to me. 🎀
+
+Hope you also feel it..!
+
+Stay cute, stay happy, and don't forget to smile.
+
+With lots of sparkle ♡;`
+
+// ==================================
+// WEBSITE FUNCTIONALITY
+// ==================================
+
+let opened = [false, false, false];
+
+function unlock() {
+
+  const enteredPin =
+    document.getElementById("pin").value;
+
+  if (enteredPin === SECRET_PIN) {
+
+    document.getElementById("pinPage")
+      .classList.add("hidden");
+
+    document.getElementById("giftPage")
+      .classList.remove("hidden");
+
+  } else {
+
+    document.getElementById("pinMessage")
+      .textContent = "Wrong PIN! Try again 💭";
+
+  }
+
+}
+
+function openGift(index) {
+
+  if (opened[index]) {
+    return;
+  }
+
+  opened[index] = true;
+
+  const boxes =
+    document.querySelectorAll(".gift");
+
+  const box = boxes[index];
+
+  box.classList.add("opened");
+
+  box.querySelector(".emoji").textContent =
+    ["🌷", "🍫", "⭐"][index];
+
+  box.querySelector("b").textContent =
+    "Opened!";
+
+  document.getElementById("giftMessage")
+    .textContent =
+    gifts[index] +
+    " (" +
+    opened.filter(Boolean).length +
+    "/3 gifts opened)";
+
+  // Show letter after opening all 3 gifts
+
+  if (opened.every(Boolean)) {
+
+    document.getElementById("letterText")
+      .textContent = letter;
+
+    document.getElementById("letter")
+      .classList.remove("hidden");
+
+  }
+
+}
+
+// Press Enter to unlock
+
+document.getElementById("pin")
+  .addEventListener("keydown", function(event) {
+
+    if (event.key === "Enter") {
+      unlock();
+    }
+
+  });
+
+</script>
+
+</body>
+</html>
